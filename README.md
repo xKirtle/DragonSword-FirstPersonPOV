@@ -38,7 +38,7 @@ Edit `DS\Binaries\Win64\ue4ss\Mods\FirstPersonPOV\settings.txt` in the game fold
 - **Looking down** stops 5° short of straight down by default. If a character's neck seam shows, try `LookDown = 75`.
 - **Hair and headgear** clearance is estimated from the skeleton. Raise `EyeForward` if a costume still clips into view.
 
-<details>
+<details open>
 <summary>All settings and defaults</summary>
 
 | Setting | Default | Effect |
