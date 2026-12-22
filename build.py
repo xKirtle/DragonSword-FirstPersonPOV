@@ -4,8 +4,8 @@ import re
 import zipfile
 
 root = Path(__file__).resolve().parent
-folder = Path("DS/Binaries/Win64/ue4ss/Mods/FirstPersonPOV")
-mod = root / "mod" / folder
+mod = root / "FirstPersonPOV"
+folder = Path("DS/Binaries/Win64/ue4ss/Mods") / mod.name
 script = mod / "Scripts/main.lua"
 version = re.search(r'local VERSION = "([\d.]+)"', script.read_text(encoding="utf-8"))[1]
 dist = root / "dist"

@@ -1,6 +1,6 @@
 local frameSeconds=1/100
 -- Run from project root with Lua 5.4. UE calls are simulated.
-local script = "mod/DS/Binaries/Win64/ue4ss/Mods/FirstPersonPOV/Scripts/main.lua"
+local script = "FirstPersonPOV/Scripts/main.lua"
 local objects, callbacks, shared, fields = {}, {}, {}, {}
 -- The mod must load without registering any keys.
 function RegisterKeyBind() error("Unexpected keybind") end
