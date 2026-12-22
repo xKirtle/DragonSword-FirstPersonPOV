@@ -1,0 +1,59 @@
+# FirstPersonPOV 0.1.0
+# Edit the copy in the installed mod folder, save, then use UE4SS Ctrl+R.
+# FOV is in degrees (30-120). 0 leaves that view under game control.
+FirstPersonFOV = 110
+ThirdPersonFOV = 0
+
+# StaminaX is relative to screen center in UI units. Negative moves left.
+StaminaHUD = true
+StaminaX = -210
+StaminaScale = 1.5
+
+# First-person movement on foot
+Strafe = true
+# Allow sprinting with W, W+A or W+D. Keep sideways dodges.
+ForwardOnlySprint = true
+# Keep backpedaling but suppress dodge and sprint while moving backward.
+BlockBackwardSprintDodge = true
+TurnWhileIdle = true
+IdleTurnSpeed = 900
+
+# Eye offsets and clearance in cm. LookDown follows the rider's torso on a wall.
+EyeUp = 5
+# With automatic clearance, EyeForward sets a minimum. Use false for a fixed offset.
+AutoEyeClearance = true
+EyeForward = 7
+LookDown = 85
+NeckClearance = 4
+ReduceFade = true
+
+# Head movement is added to mouse look. These settings never smooth the mouse.
+HeadFollow = true
+# FollowStrength is the percentage of animated rotation used outside combat.
+FollowStrength = 40
+# Percentage of normal follow and step sway while moving on foot.
+# 0 completely removes head bobbing while walking, strafing and sprinting.
+# 100 keeps full step motion and your normal head follow strength.
+MovementFollow = 0
+# CombatFollow is the percentage of normal follow kept for attacks, skills and dodges.
+# 0 keeps aim steady, 25 gives 10% total at the defaults, 100 keeps full normal follow.
+CombatFollow = 0
+# Horizontal look to either side of the body during first-person animations on foot.
+# Degrees per side, including head turns. Works with HeadFollow off. 0 disables the cap.
+AnimationYawLimit = 80
+# Center of the horizontal view limit during actions. Choose Actor, Spine or Pelvis.
+# Spine and Pelvis can swing the camera through full attack spins. Aim stays actor-based.
+YawReference = Actor
+
+# Smoothing times in seconds. Larger values feel softer but take longer to catch up.
+# FollowSmoothing filters turns, nods and tilts. 0 gives immediate rotation.
+FollowSmoothing = 0.06
+# Stabilize smooths head position in all directions, even with HeadFollow off.
+# 0 skips position smoothing. MovementFollow still applies while moving on foot.
+Stabilize = 0.045
+# Percentage of ordinary standing sway. Scripted idle animations use normal follow.
+IdleSway = 10
+
+ReverseWheel = false
+# Enable startup, zoom and camera logs. Warnings and errors always appear.
+LogZoom = false
