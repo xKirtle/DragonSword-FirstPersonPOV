@@ -35,41 +35,48 @@ Edit `DS\Binaries\Win64\ue4ss\Mods\FirstPersonPOV\settings.txt` in the game fold
 
 - **Field of view** defaults to 110° in first person. Third person uses the game's own FOV. Set either to 0 for game control.
 - **Camera motion** can be adjusted separately for walking, combat and idle animations. Set `HeadFollow = false` to turn off animated head rotation. Mouse input remains independent of smoothing.
-- **Looking down** stops 5° short of straight down by default. If a character's neck seam shows, try `LookDown = 75`.
+- **Looking down** is limited to 85° below the horizon by default, both on foot and during normal riding. That leaves 5° before you look straight down. Set `LookDown = 0` to stop at the horizon, or try 75 if you see a neck seam. When a familiar climbs, the limit tilts with the rider's torso.
 - **Hair and headgear** clearance is estimated from the skeleton. Raise `EyeForward` if a costume still clips into view.
 
 <details open>
 <summary>All settings and defaults</summary>
 
-| Setting | Default | Effect |
-| --- | --- | --- |
-| `FirstPersonFOV` | 110 | Horizontal FOV in degrees. Positive values are limited to 30–120. Set to 0 for game FOV |
-| `ThirdPersonFOV` | 0 | Game FOV by default. Set to 30–120 for a custom angle |
-| `StaminaHUD` | true | Move the native stamina gauge into first-person view |
-| `StaminaX` | -210 | Horizontal offset in UI units from center. Negative moves left, positive moves right |
-| `StaminaScale` | 1.5 | Gauge scale in first person, from 0.5 to 2.5 |
-| `Strafe` | true | Keep facing the mouse direction during first-person walking and sprinting on foot |
-| `ForwardOnlySprint` | true | Sprint only in a forward direction on foot in first person. W+A and W+D are allowed |
-| `BlockBackwardSprintDodge` | true | Block backward dodges and backward sprinting even when ForwardOnlySprint is off |
-| `EyeUp` | 5 | Centimetres above the head bone, scaled by character size |
-| `AutoEyeClearance` | true | Estimate clearance once per mesh. Set false to use EyeForward alone before neck clearance |
-| `EyeForward` | 7 | Forward distance in cm, scaled by character size. A minimum with automatic clearance on |
-| `LookDown` | 85 | Maximum downward angle in degrees. Relative to the rider's torso during familiar climbs |
-| `NeckClearance` | 4 | Extra forward distance in cm at maximum downward pitch, scaled by character size. Set to 0 to disable |
-| `IdleSway` | 10 | Percentage of sway retained during ordinary standing. With HeadFollow on, longer idle animations use FollowStrength |
-| `HeadFollow` | true | Add animated head rotation to first-person mouse look |
-| `MovementFollow` | 0 | Percentage of normal rotation and step motion while moving on foot. 0 removes head bobbing |
-| `YawReference` | Actor | Actor, Spine or Pelvis. Selects the center of the animation yaw limit |
-| `AnimationYawLimit` | 80 | Horizontal degrees per side during on-foot actions. 0 or 180 disables it |
-| `CombatFollow` | 0 | Percentage of normal follow retained during recognized attacks, skills and dodges on foot |
-| `FollowStrength` | 40 | Percentage of animated head rotation. 0 removes the extra rotation, 100 restores full movement |
-| `TurnWhileIdle` | true | Turn the standing character with the mouse in first person on foot |
-| `IdleTurnSpeed` | 900 | Maximum turning speed in degrees per second. Lower for a slower catch-up after fast mouse turns |
-| `FollowSmoothing` | 0.06 | Animation rotation smoothing in seconds. Use 0 for immediate rotation. Mouse input is independent of this setting |
-| `Stabilize` | 0.045 | Head position smoothing in seconds. 0 skips this step. MovementFollow still applies on foot |
-| `ReduceFade` | true | Reduce the game's close-camera fading on the player and weapons |
-| `ReverseWheel` | false | Set true if the game zooms in with wheel down |
-| `LogZoom` | false | Enable startup messages, zoom samples, mode changes and camera measurements. Warnings and errors stay visible when disabled. |
+Enter numbers without units or percent signs. Decimals work. For example, `FollowStrength = 40` means 40%.
+
+- **The settings file accepts numbers from −100,000 to 100,000.** Outside that range, the mod ignores the entry and logs a warning. Camera offsets, turning speed and smoothing times have no further upper limit.
+- **For settings with a narrower range**, the mod uses the nearest endpoint. For example, `LookDown = 95` becomes 89. For either FOV, 0 or a negative number leaves the game in control.
+- **Signed cm** means you can use positive or negative distances, or 0. The mod scales these offsets to character size. Try changes of 1–2 cm at a time.
+- **Turning speed and smoothing** accept positive numbers. Zero or negative values disable the corresponding effect.
+
+| Setting | Default | Values | Effect |
+| --- | --- | --- | --- |
+| `FirstPersonFOV` | 110 | 0 or 30–120° | Horizontal field of view in first person. Use 0 for the game's FOV. |
+| `ThirdPersonFOV` | 0 | 0 or 30–120° | Horizontal field of view in third person. Use 0 for the game's FOV. |
+| `StaminaHUD` | true | true / false | Keep the game's stamina gauge in view in first person, on foot and while riding. |
+| `StaminaX` | -210 | −700 to 700 UI units | Horizontal offset from the center of the screen. Negative moves left, positive moves right. |
+| `StaminaScale` | 1.5 | 0.5–2.5× | Size of the stamina gauge in first person. |
+| `Strafe` | true | true / false | Keep facing where you look while walking and sprinting in first person on foot. |
+| `ForwardOnlySprint` | true | true / false | Allow sprinting forward and diagonally forward (W, W+A or W+D). |
+| `BlockBackwardSprintDodge` | true | true / false | Block backward dodges and sprints even when `ForwardOnlySprint` is off. |
+| `EyeUp` | 5 | Signed cm | Vertical offset from the head bone. Negative values lower the camera. |
+| `AutoEyeClearance` | true | true / false | Estimate the space needed for hair and headgear. Turn off to use a fixed `EyeForward` before neck clearance. |
+| `EyeForward` | 7 | Signed cm | Forward offset from the head. With automatic clearance on, this is a minimum. A small change may have no visible effect. |
+| `LookDown` | 85 | 0–89° | Maximum downward angle in first person, on foot and while riding. Normally measured from the horizon. During a familiar climb, the limit follows the rider's torso. |
+| `NeckClearance` | 4 | Signed cm | Extra forward offset over the last 20° before the downward limit. 0 disables it. Negative values move the camera back. |
+| `IdleSway` | 10 | 0–100% | Share of ordinary standing sway to keep. Longer idle animations use normal head follow. |
+| `HeadFollow` | true | true / false | Add animated head turns to your view while you look around. |
+| `MovementFollow` | 0 | 0–100% | Share of head rotation and step motion to keep while moving on foot. 0 removes head bobbing. |
+| `YawReference` | Actor | Actor / Spine / Pelvis | Choose what the horizontal look limit follows during animations. |
+| `AnimationYawLimit` | 80 | 0–180° per side | How far you can look left or right during actions on foot. Both 0 and 180 disable the limit. |
+| `CombatFollow` | 0 | 0–100% | Share of normal head follow to keep during recognized attacks, skills and dodges on foot. |
+| `FollowStrength` | 40 | 0–100% | Share of animated head rotation to add to your view. 0 adds none and 100 applies the full rotation. |
+| `TurnWhileIdle` | true | true / false | Turn the standing character toward your aim in first person on foot. |
+| `IdleTurnSpeed` | 900 | 0 or positive °/s | Maximum speed for turning in place. Lower values turn more slowly. 0 disables idle turning. |
+| `FollowSmoothing` | 0.06 | 0 or positive seconds | Smooth animated head turns. Higher values respond more slowly. 0 applies turns immediately. Mouse input stays independent. |
+| `Stabilize` | 0.045 | 0 or positive seconds | Smooth head position. 0 skips this smoothing. `MovementFollow` still applies on foot. |
+| `ReduceFade` | true | true / false | Reduce the game's close-camera fading on the player and weapons. |
+| `ReverseWheel` | false | true / false | Turn on if scrolling down zooms in. Does not affect controller zoom. |
+| `LogZoom` | false | true / false | Log startup, zoom input, camera changes and measurements. Warnings and errors remain visible when off. |
 
 </details>
 
